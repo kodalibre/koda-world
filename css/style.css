@@ -1,0 +1,121 @@
+/* Everything around the canvas, in the kodalibre style:
+   https://github.com/kodalibre/kodalibre.github.io/blob/main/DESIGN.md */
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #12307f;
+  color: #131c36;
+  font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* engine.js sets the size, so that one game pixel is a whole number of screen pixels. */
+#game { position: fixed; left: 0; top: 0; image-rendering: pixelated; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+#area, #help, #dialog, #home { position: fixed; margin: 0; }
+
+#area {
+  left: 50%;
+  top: calc(1.25rem + env(safe-area-inset-top));
+  padding: .4rem 1.2rem;
+  border: 2px solid #131c36;
+  background: #fff3e2;
+  font-size: 1.1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -.75rem);
+  transition: opacity .4s, transform .4s;
+}
+#area.shown { opacity: 1; transform: translate(-50%, 0); }
+
+#help {
+  left: 50%;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: .4rem 1rem;
+  background: rgb(19 28 54 / .85);
+  color: #fff;
+  text-align: center;
+  transform: translateX(-50%);
+  transition: opacity .6s;
+}
+#help.done { opacity: 0; }
+
+#dialog {
+  left: 50%;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  z-index: 1;
+  width: min(36rem, calc(100vw - 2rem));
+  padding: .9rem 1.2rem;
+  border: 2px solid #131c36;
+  background: #fff3e2;
+  box-shadow: 6px 6px 0 rgb(19 28 54 / .35);
+  font-size: 1.05rem;
+  transform: translateX(-50%);
+}
+
+#home {
+  right: calc(.75rem + env(safe-area-inset-right));
+  top: calc(.6rem + env(safe-area-inset-top));
+  padding: .1rem .5rem;
+  background: rgb(19 28 54 / .7);
+  color: #fff;
+  font-size: .8rem;
+}
+
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* Touch controls: shown on touch screens, or after the first touch. */
+#pad, #look { display: none; position: fixed; bottom: calc(1.5rem + env(safe-area-inset-bottom)); touch-action: none; }
+
+.touch #pad {
+  display: grid;
+  grid-template: repeat(3, 3.2rem) / repeat(3, 3.2rem);
+  left: calc(1.25rem + env(safe-area-inset-left));
+}
+#pad i { border: 2px solid #131c36; background: rgb(255 243 226 / .8); }
+#pad i.on { background: #6a9cec; }
+#pad i::before { content: ""; display: block; width: 0; height: 0; margin: .95rem auto; border: .55rem solid transparent; }
+#pad .up { grid-area: 1 / 2; }
+#pad .left { grid-area: 2 / 1; }
+#pad .right { grid-area: 2 / 3; }
+#pad .down { grid-area: 3 / 2; }
+#pad .up::before { border-top-width: 0; border-bottom-color: #131c36; }
+#pad .down::before { border-bottom-width: 0; border-top-color: #131c36; }
+#pad .left::before { border-left-width: 0; border-right-color: #131c36; }
+#pad .right::before { border-right-width: 0; border-left-color: #131c36; }
+
+.touch #look {
+  display: block;
+  right: calc(1.5rem + env(safe-area-inset-right));
+  bottom: calc(4rem + env(safe-area-inset-bottom));
+  width: 5rem;
+  height: 5rem;
+  border: 2px solid #131c36;
+  border-radius: 0;
+  background: rgb(255 243 226 / .9);
+  color: #131c36;
+  font: inherit;
+  font-weight: 600;
+}
+.touch #help { display: none; }
+@media (max-width: 40rem) { #area { top: calc(2.75rem + env(safe-area-inset-top)); } }
+.touch #dialog { bottom: calc(12.5rem + env(safe-area-inset-bottom)); }
+@media (max-height: 30rem) { .touch #dialog { bottom: auto; top: 1rem; } }
+
+#noscript { position: fixed; inset: 0; display: grid; place-content: center; color: #fff; }
+
+@media (prefers-reduced-motion: reduce) { #area, #help { transition: none; } }
